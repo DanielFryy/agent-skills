@@ -1,6 +1,6 @@
 ---
 name: javascript-typescript-conventions
-description: Apply JavaScript and TypeScript conventions for blank lines, declaration order, default exports, compact objects and types, named object parameter types, destructuring, long strings, function bodies, conditional braces, and nested ternaries when writing or reviewing JS, TS, JSX, or TSX.
+description: Apply JavaScript and TypeScript conventions for blank lines, declaration order, default exports, dependency wiring, compact objects and types, named object parameter types, destructuring, long strings, function bodies, conditional braces, and nested ternaries when writing or reviewing JS, TS, JSX, or TSX.
 ---
 
 # JavaScript and TypeScript conventions
@@ -65,6 +65,20 @@ import config from "./base-config";
 const projectConfig = defineConfig(config);
 
 export default projectConfig;
+```
+
+## Dependency wiring
+
+When a function registers or wires dependencies, assign each factory result to a descriptive local `const` in dependency order. Pass those bindings to subsequent factories, using property shorthand when the names match. Never nest factory calls in another factory's arguments, even when they fit on one line. Assign the final result to its own `const` and return that identifier.
+
+```ts
+export const registerReportExporter = () => {
+  const rowReader = createRowReader({ database });
+  const reportBuilder = createReportBuilder({ rowReader, clock });
+  const reportExporter = createReportExporter({ reportBuilder, storage });
+
+  return reportExporter;
+};
 ```
 
 ## Formatter and line width
